@@ -44,3 +44,6 @@ perf/resultados/
 
 # Video de la sustentación (67 MB): se comparte aparte, no va en el repositorio
 docs/presentacion/video/
+
+# Resultado local de pytest --cov
+.coverage

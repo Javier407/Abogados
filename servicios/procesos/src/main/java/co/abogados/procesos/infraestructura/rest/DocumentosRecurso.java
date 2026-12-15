@@ -81,8 +81,10 @@ public class DocumentosRecurso {
 
 	@GetMapping("/procesos/{idProceso}/documentos/{idDocumento}/archivo")
 	public ResponseEntity<InputStreamResource> descargar(@PathVariable int idProceso, @PathVariable int idDocumento,
-			@RequestHeader("X-Usuario-Id") long usuario) {
-		return archivo(servicio.abrir(idProceso, idDocumento, usuario));
+			@RequestHeader(name = "X-Usuario-Id", required = false) Long usuario) {
+		// Sin X-Usuario-Id solo llega un servicio interno: el filtro de tokens la pone para toda persona.
+		return archivo(usuario == null ? servicio.abrirParaServicio(idProceso, idDocumento)
+				: servicio.abrir(idProceso, idDocumento, usuario));
 	}
 
 	@PutMapping("/procesos/{idProceso}/documentos/{idDocumento}")

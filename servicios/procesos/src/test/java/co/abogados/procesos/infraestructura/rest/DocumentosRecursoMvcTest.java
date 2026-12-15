@@ -108,6 +108,16 @@ class DocumentosRecursoMvcTest {
 	}
 
 	@Test
+	void unServicioInternoDescargaSinUsuario() throws Exception {
+		given(servicio.abrirParaServicio(31, 6)).willReturn(descarga());
+
+		mvc.perform(get("/procesos/31/documentos/6/archivo"))
+				.andExpect(status().isOk())
+				.andExpect(content().string("%PDF-1.7\n"));
+		verify(servicio).abrirParaServicio(31, 6);
+	}
+
+	@Test
 	void listarActualizarYEliminar() throws Exception {
 		given(servicio.listar(31)).willReturn(List.of(documento(false)));
 		given(servicio.actualizar(31, 6, Documento.Categoria.CONTRATO, "Copia", true, 52345678L))

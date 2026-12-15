@@ -88,6 +88,13 @@ public class DocumentoServicio {
 		return new Descarga(d, almacen.abrir(d.archivo()));
 	}
 
+	/** Descarga para un servicio interno (asistente-ia lee el expediente para que Lawy responda sobre él). */
+	public Descarga abrirParaServicio(int idProceso, int idDocumento) {
+		Documento d = buscar(idProceso, idDocumento);
+		log.info("Documento {} del proceso {} leído por un servicio interno", idDocumento, idProceso);
+		return new Descarga(d, almacen.abrir(d.archivo()));
+	}
+
 	public Documento actualizar(int idProceso, int idDocumento, Documento.Categoria categoria, String descripcion,
 			boolean visibleCliente, long usuario) {
 		Documento d = buscar(idProceso, idDocumento);
