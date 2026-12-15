@@ -46,7 +46,7 @@ jobs:
           [ -f "$f" ] || exit 0
           awk -F, 'NR>1 {lf+=$8; lc+=$9; bf+=$6; bc+=$7} END {printf "### Cobertura · %s\nLíneas: %.1f %% · Ramas: %.1f %%\n", s, 100*lc/(lf+lc), 100*bc/(bf+bc)}' \
             s=${{ matrix.servicio }} "$f" >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: cobertura-${{ matrix.servicio }}
