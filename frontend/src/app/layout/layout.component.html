@@ -1,0 +1,158 @@
+<div class="app" [class.colapsado]="colapsado()" [class.menu-abierto]="menuMovil()" [class.portal]="esPortal()">
+
+  <!-- ================= Menú lateral (personal de la firma; el portal del cliente usa la barra superior) ================= -->
+  @if (!esPortal()) {
+  <aside class="side" id="menu-principal" aria-label="Menú">
+    <div class="side-cabeza">
+      <a class="marca" [routerLink]="auth.inicio()" (click)="menuMovil.set(false)" title="Lexora · Rodríguez & Asociados">
+        <app-logo [variante]="colapsado() ? 'icono' : 'completo'" />
+      </a>
+      <button type="button" class="btn-plegar" (click)="alternarColapso()"
+        [attr.aria-label]="colapsado() ? 'Expandir el menú' : 'Contraer el menú'" [attr.aria-expanded]="!colapsado()">
+        <ng-icon [name]="colapsado() ? 'lucidePanelLeftOpen' : 'lucidePanelLeftClose'" size="18" />
+      </button>
+    </div>
+
+    <nav class="side-nav" aria-label="Menú principal">
+      @for (g of grupos(); track g.id) {
+        <div class="grupo">
+          @if (g.plegable && !colapsado()) {
+            <button type="button" class="grupo-titulo plegable" (click)="alternarGrupo(g)" [attr.aria-expanded]="grupoAbierto(g)"
+              [attr.aria-controls]="'grupo-' + g.id">
+              {{ g.titulo }}
+              <ng-icon [name]="grupoAbierto(g) ? 'lucideChevronDown' : 'lucideChevronRight'" size="14" />
+            </button>
+          } @else {
+            <p class="grupo-titulo" [attr.id]="'titulo-' + g.id">{{ g.titulo }}</p>
+          }
+          @if (grupoAbierto(g)) {
+            <ul class="opciones" [attr.id]="'grupo-' + g.id">
+              @for (o of g.opciones; track o.ruta) {
+                <li>
+                  <a class="opcion" [routerLink]="o.ruta" [class.activa]="activa(o)" [attr.aria-current]="activa(o) ? 'page' : null"
+                    (click)="menuMovil.set(false)" [attr.title]="colapsado() ? o.etiqueta : null">
+                    <ng-icon [name]="o.icono" size="18" />
+                    <span class="opcion-texto">{{ o.etiqueta }}</span>
+                  </a>
+                </li>
+              }
+            </ul>
+          }
+        </div>
+      }
+    </nav>
+
+    <div class="side-pie">
+      <a class="tarjeta-usuario" routerLink="/cuenta" (click)="menuMovil.set(false)" [attr.title]="colapsado() ? auth.sesion()?.nombre : null">
+        <span class="avatar" aria-hidden="true">{{ iniciales() }}</span>
+        <span class="usuario-datos">
+          <strong>{{ auth.sesion()?.nombre }}</strong>
+          <small>{{ rol() }}</small>
+        </span>
+      </a>
+    </div>
+  </aside>
+  }
+  @if (menuMovil()) {
+    <button type="button" class="velo" aria-label="Cerrar el menú" (click)="menuMovil.set(false)"></button>
+  }
+
+  <!-- ================= Contenido ================= -->
+  <div class="main">
+    <header class="topbar">
+      @if (esPortal()) {
+        <a class="marca-portal" [routerLink]="auth.inicio()" title="Lexora · Rodríguez & Asociados"><app-logo /></a>
+        <nav class="nav-portal" aria-label="Menú principal">
+          @for (o of grupos()[0].opciones; track o.ruta) {
+            <a class="opcion-portal" [routerLink]="o.ruta" [class.activa]="activa(o)" [attr.aria-current]="activa(o) ? 'page' : null">
+              <ng-icon [name]="o.icono" size="18" /> {{ o.etiqueta }}
+            </a>
+          }
+        </nav>
+      } @else {
+      <button type="button" class="btn-icono-barra solo-movil" (click)="menuMovil.set(true)" aria-label="Abrir el menú"
+        aria-controls="menu-principal" [attr.aria-expanded]="menuMovil()">
+        <ng-icon name="lucideMenu" size="20" />
+      </button>
+      }
+
+      <nav class="migas" aria-label="Ubicación" [class.oculto]="esPortal()">
+        @if (ubicacion(); as u) {
+          <ol>
+            @if (u.grupo) { <li class="migas-grupo">{{ u.grupo }}</li> }
+            @if (u.detalle) {
+              <li><a [routerLink]="u.ruta">{{ u.pagina }}</a></li>
+              <li aria-current="page">Detalle</li>
+            } @else {
+              <li aria-current="page">{{ u.pagina }}</li>
+            }
+          </ol>
+        } @else {
+          <span class="fecha">{{ hoy }}</span>
+        }
+      </nav>
+
+      <div class="herramientas">
+        @if (auth.esPersonal()) {
+          <button type="button" class="buscador" (click)="paleta.abrir()" aria-label="Buscar (Ctrl+K)">
+            <ng-icon name="lucideSearch" size="16" />
+            <span class="solo-escritorio">Buscar procesos, clientes…</span>
+            <kbd class="solo-escritorio">Ctrl K</kbd>
+          </button>
+        }
+        <button type="button" class="btn-icono-barra" (click)="tema.alternar()"
+          [attr.aria-label]="tema.oscuro() ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'"
+          [attr.title]="tema.oscuro() ? 'Tema claro' : 'Tema oscuro'">
+          <ng-icon [name]="tema.oscuro() ? 'lucideSun' : 'lucideMoon'" size="18" />
+        </button>
+        <a class="btn-icono-barra campana" routerLink="/avisos"
+          [attr.aria-label]="sesion.noLeidos() > 0 ? 'Avisos: ' + sesion.noLeidos() + ' sin leer' : 'Avisos'">
+          <ng-icon name="lucideBell" size="18" />
+          @if (sesion.noLeidos() > 0) { <span class="contador" aria-hidden="true">{{ sesion.noLeidos() > 99 ? '99+' : sesion.noLeidos() }}</span> }
+        </a>
+        <button type="button" class="avatar-boton" [hlmDropdownMenuTrigger]="menuUsuario" align="end"
+          aria-label="Menú de la cuenta">
+          <span class="avatar" aria-hidden="true">{{ iniciales() }}</span>
+          <ng-icon name="lucideChevronDown" size="14" class="solo-escritorio" />
+        </button>
+      </div>
+    </header>
+
+    <main class="view" id="contenido">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+
+  @if (sesion.ultimoAviso(); as aviso) {
+    <a class="aviso-flotante" routerLink="/avisos" role="status">
+      <ng-icon name="lucideBell" size="18" />
+      <span><strong>{{ aviso.titulo }}</strong><br>{{ aviso.mensaje }}</span>
+    </a>
+  }
+</div>
+
+<ng-template #menuUsuario>
+  <hlm-dropdown-menu class="w-60">
+    <hlm-dropdown-menu-label>
+      <span class="block text-sm font-semibold text-foreground">{{ auth.sesion()?.nombre }}</span>
+      <span class="block text-xs font-normal text-muted-foreground">{{ rol() }}</span>
+    </hlm-dropdown-menu-label>
+    <hlm-dropdown-menu-separator />
+    <button hlmDropdownMenuItem routerLink="/cuenta">
+      <ng-icon name="lucideUser" size="16" /> Mi cuenta
+    </button>
+    <button hlmDropdownMenuItem routerLink="/privacidad">
+      <ng-icon name="lucideShieldCheck" size="16" /> Privacidad y cookies
+    </button>
+    <button hlmDropdownMenuItem (click)="tema.alternar()">
+      <ng-icon [name]="tema.oscuro() ? 'lucideSun' : 'lucideMoon'" size="16" />
+      {{ tema.oscuro() ? 'Tema claro' : 'Tema oscuro' }}
+    </button>
+    <hlm-dropdown-menu-separator />
+    <button hlmDropdownMenuItem variant="destructive" (click)="auth.cerrar()">
+      <ng-icon name="lucideLogOut" size="16" /> Cerrar sesión
+    </button>
+  </hlm-dropdown-menu>
+</ng-template>
+
+@if (auth.esPersonal()) { <app-paleta-comandos /> <app-pregunta-toga /> }
