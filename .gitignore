@@ -41,3 +41,6 @@ infra/respaldos/
 
 # F16: resultados de las pruebas de carga
 perf/resultados/
+
+# Video de la sustentación (67 MB): se comparte aparte, no va en el repositorio
+docs/presentacion/video/
