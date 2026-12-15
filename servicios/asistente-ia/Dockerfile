@@ -1,5 +1,5 @@
 # Instala dependencias, corre las pruebas (si fallan, no hay imagen) y ejecuta con uvicorn.
-FROM python:3.12.7-slim AS base
+FROM python:3.15.3-slim AS base
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 TZ=America/Bogota
 WORKDIR /srv
 COPY requirements.txt .
