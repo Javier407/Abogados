@@ -136,7 +136,7 @@ def test_api_sincroniza_y_muestra_el_estado():
         r = c.post("/asistente/procesos/2/indice")
         assert r.status_code == 200
         assert r.json() == {"idProceso": 2, "nuevos": 1, "actualizados": 0, "quitados": 0, "sinCambios": 0,
-                            "sinTexto": []}
+                            "sinTexto": [], "sinVector": 0}
         estado = c.get("/asistente/procesos/2/indice").json()
         assert estado["documentos"] == [{"idDocumento": 1, "nombre": "doc1.pdf", "estado": "INDEXADO",
                                          "fragmentos": 2, "detalle": ""}]

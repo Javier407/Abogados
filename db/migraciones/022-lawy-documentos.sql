@@ -1,12 +1,12 @@
--- Lawy lee los documentos del expediente (RAG, paso 1: el índice). Idempotente.
+-- Lawy lee los documentos del expediente (RAG, pasos 1 y 2: el índice y la búsqueda). Idempotente.
 -- Base existente (desde infra/; la clave del usuario sale del .env, nadie la escribe):
 --   docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v ON_ERROR_STOP=1 -v pass="$SVC_PASSWORD" -f /docker-entrypoint-initdb.d/migraciones/022-lawy-documentos.sql'
 --
 -- 1) svc_asistente: el servicio asistente-ia ya no es solo un cliente de los demás; ahora guarda su índice.
 -- 2) documentos_indexados: qué documento del expediente se leyó, con qué SHA-256 y cómo quedó (INDEXADO,
 --    SIN_TEXTO, NO_SOPORTADO o ERROR, con el motivo). Si el SHA-256 cambia, se vuelve a leer.
--- 3) fragmentos: el texto partido por página (hasta unos 950 caracteres), con su vector de búsqueda en español.
---    No guarda el archivo: el original sigue solo en procesos.
+-- 3) fragmentos: el texto partido por página (hasta unos 950 caracteres), con su índice de búsqueda en español
+--    y su vector de significado (embedding). No guarda el archivo: el original sigue solo en procesos.
 SET client_encoding = 'UTF8';
 
 SELECT 'CREATE ROLE svc_asistente LOGIN'
@@ -43,6 +43,8 @@ CREATE TABLE IF NOT EXISTS asistente.fragmentos (
     orden         integer    NOT NULL CHECK (orden >= 0),
     texto         text       NOT NULL,
     busqueda      tsvector   GENERATED ALWAYS AS (to_tsvector('spanish', texto)) STORED,
+    embedding     real[],                -- vector de significado (bge-m3: 1024 números); null hasta calcularlo
+    modelo        varchar(60),           -- con qué modelo se calculó: si cambia, se vuelve a calcular
     UNIQUE (id_documento, orden)
 );
 CREATE INDEX IF NOT EXISTS fragmentos_proceso ON asistente.fragmentos (id_proceso);
