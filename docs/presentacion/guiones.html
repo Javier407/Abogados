@@ -49,7 +49,7 @@
 <body>
 <div class="hoja">
   <h1>Lexora · <em>guiones</em> de la presentación</h1>
-  <p class="bajada">Tres partes seguidas para tres presentadores, sobre <code>index.html</code> (41 diapositivas). Cerca de 8 minutos por persona, unos 25 en total.</p>
+  <p class="bajada">Tres partes seguidas para tres presentadores, sobre <code>index.html</code> (41 diapositivas). Unos 24 minutos en total.</p>
 
   <div class="tarjeta noimprimir">
     <div class="nombres">
@@ -64,8 +64,8 @@
     <table>
       <tr><th>Quién</th><th>Parte</th><th>Diapositivas</th><th>Tiempo</th></tr>
       <tr><td><b style="color:var(--p1)" class="nom" data-p="1">Presentador 1</b></td><td>El problema, la arquitectura y los patrones</td><td>1 a 14</td><td>8 min</td></tr>
-      <tr><td><b style="color:var(--p2)" class="nom" data-p="2">Presentador 2</b></td><td>Cómo funciona por dentro: datos, eventos y flujos</td><td>15 a 25</td><td>8 min</td></tr>
-      <tr><td><b style="color:var(--p3)" class="nom" data-p="3">Presentador 3</b></td><td>Seguridad, operación y calidad</td><td>26 a 41</td><td>8 min</td></tr>
+      <tr><td><b style="color:var(--p2)" class="nom" data-p="2">Presentador 2</b></td><td>Cómo funciona por dentro: datos, eventos y flujos</td><td>15 a 23</td><td>6 min</td></tr>
+      <tr><td><b style="color:var(--p3)" class="nom" data-p="3">Presentador 3</b></td><td>Ciberseguridad, operación y calidad</td><td>24 a 41</td><td>10 min</td></tr>
     </table>
   </div>
 
@@ -86,7 +86,7 @@
       <p>Abre la presentación, explica qué problema resuelve Lexora y cómo está organizado.</p></div>
 
     <div class="diapo"><h3><span class="n">1</span>Portada<span class="t">30 s</span></h3>
-      <p>Buenos días. Somos <span class="nom" data-p="1">Presentador 1</span>, <span class="nom" data-p="2">Presentador 2</span> y <span class="nom" data-p="3">Presentador 3</span>, y les vamos a mostrar cómo construimos <b>Lexora</b>, un software para una firma de abogados colombiana. Lo dividimos en tres partes: yo les cuento el problema y la arquitectura; <span class="nom" data-p="2">Presentador 2</span> les muestra cómo funciona por dentro, con los datos, los eventos y los flujos; y <span class="nom" data-p="3">Presentador 3</span> cierra con la seguridad, la operación y la calidad.</p></div>
+      <p>Buenos días. Somos <span class="nom" data-p="1">Presentador 1</span>, <span class="nom" data-p="2">Presentador 2</span> y <span class="nom" data-p="3">Presentador 3</span>, y les vamos a mostrar cómo construimos <b>Lexora</b>, un software para una firma de abogados colombiana. Lo dividimos en tres partes: yo les cuento el problema y la arquitectura; <span class="nom" data-p="2">Presentador 2</span> les muestra cómo funciona por dentro, con los datos, los eventos y los flujos; y <span class="nom" data-p="3">Presentador 3</span> cierra con la ciberseguridad, la operación y la calidad.</p></div>
 
     <div class="diapo"><h3><span class="n">2</span>El problema<span class="t">45 s</span></h3>
       <p><span class="tecla">→</span> Todo abogado litigante tiene dos tareas diarias que hoy se hacen a mano. La primera son los <b>términos</b>: plazos que corren en días hábiles judiciales, sin fines de semana, festivos ni vacancia. Cada tipo de proceso y cada acto tiene su regla, y un término que se pasa puede costar el caso.</p>
@@ -138,7 +138,7 @@
 
   <!-- ===================================================================== -->
   <section class="persona d2">
-    <div class="cabeza"><small>Parte 2 · diapositivas 15 a 25 · 8 min</small><h2><span class="nom" data-p="2">Presentador 2</span>: cómo funciona por dentro</h2>
+    <div class="cabeza"><small>Parte 2 · diapositivas 15 a 23 · 6 min</small><h2><span class="nom" data-p="2">Presentador 2</span>: cómo funciona por dentro</h2>
       <p>Los datos, los eventos y los flujos animados. En los diagramas de secuencia largos, pulsen <b>A</b> y narren por encima; el panel de la derecha ayuda.</p></div>
 
     <div class="diapo"><h3><span class="n">15</span>Un esquema por servicio<span class="t">35 s</span></h3>
@@ -170,23 +170,23 @@
 
     <div class="diapo"><h3><span class="n">23</span>Consulta a Lawy por Telegram<span class="t">60 s · pulsar A</span></h3>
       <p><span class="tecla">A</span> Y este es Lawy, el asistente. Un abogado escribe <code>/terminos</code> en Telegram. Talki lee el bot y le pregunta a Lexora por la red interna, con una clave compartida. El gateway lo anota en la bitácora y lo pasa a notificaciones.</p>
-      <p>Notificaciones revisa que la persona siga activa en la firma, pide solo los términos a su nombre y arma la respuesta. Del lado de la privacidad: se registra quién consultó y cuándo, pero nunca lo que escribió ni lo que se le respondió.</p></div>
-
-    <div class="diapo"><h3><span class="n">24</span>Inicio de sesión con dos pasos<span class="t">45 s · pulsar A</span></h3>
-      <p><span class="tecla">A</span> Ahora un flujo de seguridad. El usuario manda su contraseña e identidad la verifica con BCrypt. Con cinco fallos la cuenta se bloquea quince minutos. Si la persona activó la verificación en dos pasos, la contraseña sola no entrega ningún token: devuelve un desafío y pide el código de la app autenticadora, que no se puede usar dos veces. Al final entrega un token de 15 minutos y un refresh en una cookie protegida.</p></div>
-
-    <div class="diapo"><h3><span class="n">25</span>Renovación y robo de sesión<span class="t">45 s · pulsar A</span></h3>
-      <p><span class="tecla">A</span> El token dura poco y se renueva con el refresh. Cada refresh sirve una sola vez: al usarlo se entrega uno nuevo de la misma familia. Si alguien usa uno ya gastado, significa que alguien lo copió, y Lexora revoca toda la familia. El gateway se entera en menos de 15 segundos y deja de aceptar los tokens de esa sesión.</p>
-      <div class="relevo"><b>Relevo:</b> «Esa es la sesión. <span class="nom" data-p="3">Presentador 3</span> les cuenta qué más protege cada petición y cómo operamos y medimos la calidad.»</div></div>
+      <p>Notificaciones revisa que la persona siga activa en la firma, pide solo los términos a su nombre y arma la respuesta. Del lado de la privacidad: se registra quién consultó y cuándo, pero nunca lo que escribió ni lo que se le respondió.</p>
+      <div class="relevo"><b>Relevo:</b> «Ese es Lawy. Ahora <span class="nom" data-p="3">Presentador 3</span> les cuenta cómo protegemos todo esto, cómo lo operamos y cómo medimos la calidad.»</div></div>
   </section>
 
   <!-- ===================================================================== -->
   <section class="persona d3">
-    <div class="cabeza"><small>Parte 3 · diapositivas 26 a 41 · 8 min</small><h2><span class="nom" data-p="3">Presentador 3</span>: seguridad, operación y calidad</h2>
-      <p>Cierra la presentación. Varias diapositivas son de resultados: basta con decir la cifra importante y seguir.</p></div>
+    <div class="cabeza"><small>Parte 3 · diapositivas 24 a 41 · 10 min</small><h2><span class="nom" data-p="3">Presentador 3</span>: ciberseguridad, operación y calidad</h2>
+      <p>Cierra la presentación. Empieza con los dos flujos de seguridad; después varias diapositivas son de resultados: basta con decir la cifra importante y seguir.</p></div>
+
+    <div class="diapo"><h3><span class="n">24</span>Inicio de sesión con dos pasos<span class="t">50 s · pulsar A</span></h3>
+      <p>Gracias, <span class="nom" data-p="2">Presentador 2</span>. Yo les voy a contar la ciberseguridad de Lexora, y después cómo lo operamos y cómo medimos la calidad. Empecemos por el inicio de sesión. <span class="tecla">A</span> El usuario manda su contraseña e identidad la verifica con BCrypt. Con cinco fallos la cuenta se bloquea quince minutos. Si la persona activó la verificación en dos pasos, la contraseña sola no entrega ningún token: devuelve un desafío y pide el código de la app autenticadora, que no se puede usar dos veces. Al final entrega un token de 15 minutos y un refresh en una cookie protegida.</p></div>
+
+    <div class="diapo"><h3><span class="n">25</span>Renovación y robo de sesión<span class="t">45 s · pulsar A</span></h3>
+      <p><span class="tecla">A</span> El token dura poco y se renueva con el refresh. Cada refresh sirve una sola vez: al usarlo se entrega uno nuevo de la misma familia. Si alguien usa uno ya gastado, significa que alguien lo copió, y Lexora revoca toda la familia. El gateway se entera en menos de 15 segundos y deja de aceptar los tokens de esa sesión.</p></div>
 
     <div class="diapo"><h3><span class="n">26</span>Las seis capas<span class="t">40 s</span></h3>
-      <p><span class="tecla">→ ×6</span> Cada petición pasa por seis capas: la VPN, nginx con HTTPS y cabeceras de seguridad, el gateway, que revisa la firma del token, si está revocado y si el rol puede entrar, después el propio servicio, que vuelve a verificar el token, y el recurso, que hace una segunda revisión del rol. Ninguna capa confía en la anterior.</p>
+      <p><span class="tecla">→ ×6</span> Además del inicio de sesión, cada petición pasa por seis capas: la VPN, nginx con HTTPS y cabeceras de seguridad, el gateway, que revisa la firma del token, si está revocado y si el rol puede entrar, después el propio servicio, que vuelve a verificar el token, y el recurso, que hace una segunda revisión del rol. Ninguna capa confía en la anterior.</p>
       <p><span class="tecla">→</span> Y esta es la tabla de permisos: por ejemplo, el cliente solo ve lo suyo y solo socios y administradores cierran procesos.</p></div>
 
     <div class="diapo"><h3><span class="n">27</span>Bitácora encadenada<span class="t">35 s</span></h3>
@@ -243,7 +243,7 @@
   const campos = [1, 2, 3].map((n) => document.getElementById(`n${n}`));
   function poner() {
     campos.forEach((c, i) => {
-      const v = c.value.trim() || `Presentador ${i + 1}`;
+      const v = c.value.trim() || ["Javier Gutiérrez", "Neiderson Bahamón", "Julián Rojas"][i];
       document.querySelectorAll(`[data-p="${i + 1}"]`).forEach((e) => e.textContent = v);
       try { localStorage.setItem(`guion-n${i + 1}`, c.value); } catch (e) {}
     });
