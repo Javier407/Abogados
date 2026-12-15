@@ -6,7 +6,7 @@ RUN --mount=type=cache,target=/root/.npm npm ci --no-audit --no-fund
 COPY . .
 RUN npx ng build --configuration production
 
-FROM nginx:1.27.3-alpine
+FROM nginx:1.31.0-alpine
 # Plantilla: al arrancar se reemplaza ${URL_PUBLICA} (vacía = sin redirección a HTTPS)
 ENV URL_PUBLICA=""
 COPY nginx.conf.template /etc/nginx/templates/default.conf.template
