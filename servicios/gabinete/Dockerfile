@@ -1,5 +1,5 @@
 # Compila y prueba con Maven (no hace falta Java ni Maven en el equipo) y ejecuta sobre un JRE liviano.
-FROM maven:3.9.9-eclipse-temurin-17 AS build
+FROM maven:3.10.0-eclipse-temurin-27 AS build
 WORKDIR /src
 COPY pom.xml .
 RUN --mount=type=cache,target=/root/.m2 mvn -B -q dependency:go-offline
