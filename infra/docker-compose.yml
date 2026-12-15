@@ -285,15 +285,20 @@ services:
       GABINETE_URL: http://gabinete:8080
       IDENTIDAD_URL: http://identidad:8080
       SERVICIO_CLAVE: ${CLAVE_SVC_ASISTENTE:-}
+      # Índice de los documentos del expediente para Lawy (db/migraciones/022-lawy-documentos.sql).
+      DB_URL: postgresql://svc_asistente:${SVC_PASSWORD}@postgres:5432/${POSTGRES_DB}
     depends_on:
-      - ollama
+      postgres:
+        condition: service_healthy
+      ollama:
+        condition: service_started
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/salud', timeout=3)"]
       interval: 15s
       timeout: 5s
       retries: 5
       start_period: 15s
-    mem_limit: 192m
+    mem_limit: 256m                   # leer PDFs del expediente pide algo más que redactar
     logging: *logs
 
   # Modelo de lenguaje local para el asistente (sin GPU). Los textos de los procesos no salen del servidor.
