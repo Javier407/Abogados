@@ -28,7 +28,7 @@ jobs:
       run:
         working-directory: servicios/${{ matrix.servicio }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
@@ -73,7 +73,7 @@ jobs:
       run:
         working-directory: servicios/${{ matrix.servicio }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -101,7 +101,7 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v5
         with:
           node-version: "22.22.3"   # Angular 22 pide ^22.22.3
@@ -119,7 +119,7 @@ jobs:
     name: Compose válido
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Validar docker-compose.yml con las variables de ejemplo
         run: |
           cp infra/.env.example infra/.env
