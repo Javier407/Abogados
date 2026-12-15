@@ -38,7 +38,7 @@
 			<groupId>com.nimbusds</groupId>
 			<artifactId>nimbus-jose-jwt</artifactId>
 			<!-- Verificación del token en el servicio (F9); la misma versión que usa Spring Security 6.3 -->
-			<version>9.37.3</version>
+			<version>10.11.1</version>
 		</dependency>
 		<dependency>
 			<groupId>org.postgresql</groupId>
